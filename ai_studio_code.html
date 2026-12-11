@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puding Modisco Tuan Herro — Camilan Kacang Hijau Siswa & Mahasiswa</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABEL TEMA & WARNA (HANGAT, LEMBUT, MODE TERANG & GELAP)
+       ========================================================================== */
+    :root {
+      --bg-page: #FFF9F2;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #F7EFE3;
+      --bg-placeholder: #EFE4D4;
+      --text-main: #2E2823;
+      --text-muted: #6C6258;
+      --primary: #4E7D5E;
+      --primary-hover: #3F684D;
+      --primary-soft: #E5F0E8;
+      --accent: #C96F3B;
+      --accent-soft: #FBECE3;
+      --border-color: #E8DCCB;
+      --shadow-sm: 0 4px 14px rgba(62, 47, 32, 0.06);
+      --shadow-md: 0 12px 30px rgba(62, 47, 32, 0.09);
+      --shadow-lg: 0 20px 44px rgba(62, 47, 32, 0.14);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 9999px;
+      --transition: 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #1A1715;
+      --bg-surface: #25211E;
+      --bg-soft: #2E2925;
+      --bg-placeholder: #38312C;
+      --text-main: #F4ECE1;
+      --text-muted: #BEB2A5;
+      --primary: #72AE86;
+      --primary-hover: #85BF98;
+      --primary-soft: rgba(114, 174, 134, 0.16);
+      --accent: #E28E5C;
+      --accent-soft: rgba(226, 142, 92, 0.16);
+      --border-color: #3D3630;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* Tombol Umum */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(78, 125, 94, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(78, 125, 94, 0.35);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGASI
+       ========================================================================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: var(--bg-page);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 8px 4px;
+      position: relative;
+      transition: color var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION & VISUAL FOTO PRODUK
+       ========================================================================== */
+    .hero {
+      padding: 56px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.2vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    /* Kartu Foto Produk Hero */
+    .product-showcase {
+      background: linear-gradient(155deg, var(--bg-soft) 0%, var(--bg-surface) 100%);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 370px;
+      position: relative;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+      z-index: 2;
+    }
+
+    .product-svg-hero {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      display: block;
+      margin: 14px auto 6px;
+    }
+
+    .product-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .product-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      max-width: 280px;
+    }
+
+    /* ==========================================================================
+       5. 3 KEUNGGULAN
+       ========================================================================== */
+    .features-section {
+      background-color: var(--bg-soft);
+      transition: background-color var(--transition);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 30px 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+    }
+
+    .feature-card:nth-child(2) .feature-icon {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .feature-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .feature-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. 1 HARGA & HITUNG MUNDUR PROMO 3 HARI
+       ========================================================================== */
+    .pricing-wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .promo-banner {
+      background-color: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .promo-info h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .promo-info p {
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .countdown-grid {
+      display: flex;
+      gap: 10px;
+    }
+
+    .countdown-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      min-width: 60px;
+      padding: 8px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .countdown-num {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .price-card {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    /* Foto Produk Kemasan Cup di Kartu Harga */
+    .price-product-visual {
+      background: linear-gradient(160deg, var(--bg-soft) 0%, var(--bg-placeholder) 100%);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      min-height: 255px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-svg-price {
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .price-visual-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background-color: var(--bg-surface);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+    }
+
+    .price-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .price-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .price-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .price-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .price-unit {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .price-list {
+      margin-bottom: 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .price-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .check-icon {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       7. 4 TESTIMONI CONTOH
+       ========================================================================== */
+    .testimonials-section {
+      background-color: var(--bg-soft);
+      transition: background-color var(--transition);
+    }
+
+    .example-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .testi-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .testi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .testi-badge {
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .testi-role-tag {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .testi-quote {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .testi-avatar-placeholder {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--bg-placeholder);
+      border: 1.5px dashed var(--border-color);
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .testi-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .testi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. FOOTER
+       ========================================================================== */
+    .footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 48px 0 28px;
+      transition: background-color var(--transition);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer-desc {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 340px;
+    }
+
+    .footer-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .footer-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background-color: var(--bg-soft);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       9. MODAL FORMULIR SIMULASI
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background-color: rgba(20, 17, 14, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalFadeIn 0.22s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .modal-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color var(--transition);
+    }
+
+    .modal-close:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .sim-alert {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-control[readonly] {
+      opacity: 0.85;
+      cursor: not-allowed;
+    }
+
+    .order-summary-bar {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .order-summary-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .order-summary-total {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .form-error {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .sim-result {
+      display: none;
+      text-align: center;
+      padding: 12px 0 4px;
+    }
+
+    .sim-result.is-visible {
+      display: block;
+    }
+
+    .sim-result-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .sim-result-box {
+      text-align: left;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin: 16px 0 20px;
+      font-size: 0.9rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    .sim-result-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIF HP & TABLET
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .price-card,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 36px 0 56px;
+      }
+
+      .product-showcase {
+        min-height: 310px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-wrapper {
+        position: fixed;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-surface);
+        border-bottom: 1px solid var(--border-color);
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        box-shadow: var(--shadow-md);
+        display: none;
+      }
+
+      .nav-wrapper.is-open {
+        display: flex;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .nav-link {
+        display: block;
+        width: 100%;
+        padding: 10px 8px;
+        border-radius: var(--radius-sm);
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .theme-text {
+        display: none;
+      }
+
+      .price-card {
+        padding: 24px 20px;
+      }
+
+      .promo-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .countdown-grid {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .countdown-box {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER DENGAN MENU & TOMBOL MODE GELAP
+       ======================================================================== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand" aria-label="Beranda Puding Modisco Tuan Herro">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 11h14l-1.5 8.5a2 2 0 0 1-2 1.5H8.5a2 2 0 0 1-2-1.5L5 11Z"/>
+            <path d="M7 11c0-2.8 2.2-5 5-5s5 2.2 5 5"/>
+            <path d="M12 3v3"/>
+          </svg>
+        </span>
+        <span>
+          Tuan Herro
+          <span class="brand-sub">Puding Modisco UMKM</span>
+        </span>
+      </a>
+
+      <nav class="nav-wrapper" id="mainNav" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="#beranda" class="nav-link">Beranda</a></li>
+          <li><a href="#keunggulan" class="nav-link">Keunggulan</a></li>
+          <li><a href="#harga" class="nav-link">Harga</a></li>
+          <li><a href="#testimoni" class="nav-link">Testimoni</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Aktifkan mode gelap">
+          <span id="themeIcon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+          <span class="theme-text" id="themeLabel">Mode Gelap</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Buka menu navigasi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION DENGAN TOMBOL PESAN SEKARANG & FOTO PRODUK
+         ====================================================================== -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+            </svg>
+            Camilan UMKM Khusus Siswa &amp; Mahasiswa
+          </div>
+
+          <h1 class="hero-title">
+            Puding Modisco Tuan Herro: <span>Lembutnya Kacang Hijau</span> untuk Fokus Seharian
+          </h1>
+
+          <p class="hero-desc">
+            Teman belajar yang hangat, lembut, dan mengenyangkan di kelas maupun di kosan. Diracik khusus dalam 1 varian rasa autentik <strong>Kacang Hijau</strong> dengan harga ramah kantong pelajar.
+          </p>
+
+          <div class="hero-meta">
+            <span class="hero-pill">1 Rasa Spesial: Kacang Hijau</span>
+            <span class="hero-pill">Tekstur Lembut &amp; Bernutrisi</span>
+            <span class="hero-pill">Ramah Uang Saku</span>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-modal>
+              <span>Pesan Sekarang</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+            <a href="#harga" class="btn btn-secondary">Lihat Harga Promo</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="product-showcase">
+            <span class="product-tag">Varian Kacang Hijau</span>
+
+            <!-- Foto Ilustrasi Produk Studio Puding Modisco Tuan Herro -->
+            <svg class="product-svg-hero" viewBox="0 0 320 270" role="img" aria-label="Foto ilustrasi produk Puding Modisco Tuan Herro rasa kacang hijau dalam kemasan cup dengan sendok kayu dan taburan kacang hijau">
+              <defs>
+                <radialGradient id="heroBgGlow" cx="50%" cy="52%" r="48%">
+                  <stop offset="0%" stop-color="#FFE7C7" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#FFE7C7" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="heroSpoonWood" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E7B882"/>
+                  <stop offset="55%" stop-color="#C98D52"/>
+                  <stop offset="100%" stop-color="#9E6530"/>
+                </linearGradient>
+                <linearGradient id="heroPuddingGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8FC07F"/>
+                  <stop offset="52%" stop-color="#699B5A"/>
+                  <stop offset="100%" stop-color="#4A773E"/>
+                </linearGradient>
+                <linearGradient id="heroModiscoCream" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="65%" stop-color="#FAF1E2"/>
+                  <stop offset="100%" stop-color="#EADAC1"/>
+                </linearGradient>
+                <linearGradient id="heroCupBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+                  <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+                  <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+                </linearGradient>
+                <clipPath id="heroPuddingClip">
+                  <path d="M84 108 L236 108 L216 216 C214 226 205 232 195 232 L125 232 C115 232 106 226 104 216 Z"/>
+                </clipPath>
+              </defs>
+
+              <!-- Cahaya Latar Hangat -->
+              <circle cx="160" cy="142" r="126" fill="url(#heroBgGlow)"/>
+
+              <!-- Alas Meja & Bayangan Cup -->
+              <ellipse cx="160" cy="236" rx="92" ry="18" fill="#5C442E" opacity="0.18"/>
+              <ellipse cx="160" cy="233" rx="68" ry="11" fill="#43301E" opacity="0.22"/>
+
+              <!-- Sendok Kayu di Belakang Sisi Kanan Cup -->
+              <g transform="rotate(24 222 105)">
+                <rect x="216" y="34" width="12" height="92" rx="6" fill="url(#heroSpoonWood)"/>
+                <ellipse cx="222" cy="36" rx="15" ry="22" fill="url(#heroSpoonWood)"/>
+                <ellipse cx="220" cy="34" rx="9" ry="14" fill="#F2CB9B" opacity="0.45"/>
+              </g>
+
+              <!-- Isi Puding di Dalam Cup (Lapisan Kacang Hijau + Modisco Cream) -->
+              <g clip-path="url(#heroPuddingClip)">
+                <!-- Lapisan Utama Puding Kacang Hijau -->
+                <rect x="80" y="122" width="160" height="114" fill="url(#heroPuddingGreen)"/>
+                <!-- Tekstur Butiran Halus Kacang Hijau -->
+                <circle cx="114" cy="164" r="2.2" fill="#3D6133" opacity="0.35"/>
+                <circle cx="198" cy="186" r="2.5" fill="#3D6133" opacity="0.3"/>
+                <circle cx="132" cy="204" r="2" fill="#3D6133" opacity="0.35"/>
+                <circle cx="176" cy="156" r="1.8" fill="#3D6133" opacity="0.28"/>
+
+                <!-- Lapisan Atas Saus / Krim Modisco Lembut -->
+                <path d="M80 105 L240 105 L240 138 C222 146 206 132 188 139 C170 146 154 132 135 140 C116 147 98 133 80 139 Z" fill="url(#heroModiscoCream)"/>
+              </g>
+
+              <!-- Permukaan Atas Puding & Saus Modisco -->
+              <ellipse cx="160" cy="108" rx="76" ry="20" fill="#FFFDF8" stroke="#E7D7C0" stroke-width="1.5"/>
+              <ellipse cx="160" cy="109" rx="68" ry="15" fill="#8CC07C" opacity="0.22"/>
+              <ellipse cx="160" cy="109" rx="54" ry="12" fill="#FAF0DF"/>
+
+              <!-- Daun Pandan / Mint Segar -->
+              <path d="M162 99 C155 83 171 74 181 84 C178 95 169 100 162 99 Z" fill="#4E8B45"/>
+              <path d="M164 98 C168 85 184 82 190 92 C182 100 171 101 164 98 Z" fill="#6BB05E"/>
+
+              <!-- Taburan Biji Kacang Hijau Matang di Atas Puding -->
+              <g>
+                <ellipse cx="144" cy="106" rx="7" ry="4.8" transform="rotate(-14 144 106)" fill="#567C43"/>
+                <ellipse cx="142" cy="104.5" rx="2.3" ry="1.1" transform="rotate(-14 142 104.5)" fill="#A3CE8D" opacity="0.8"/>
+
+                <ellipse cx="158" cy="111" rx="7.2" ry="5" transform="rotate(10 158 111)" fill="#496D38"/>
+                <ellipse cx="156" cy="109.4" rx="2.4" ry="1.1" transform="rotate(10 156 109.4)" fill="#98C483" opacity="0.75"/>
+
+                <ellipse cx="174" cy="106" rx="6.8" ry="4.6" transform="rotate(20 174 106)" fill="#5E854A"/>
+                <ellipse cx="172" cy="104.6" rx="2" ry="1" transform="rotate(20 172 104.6)" fill="#AED898" opacity="0.8"/>
+
+                <ellipse cx="155" cy="99" rx="6.5" ry="4.4" transform="rotate(-6 155 99)" fill="#638E4F"/>
+                <ellipse cx="153.5" cy="97.6" rx="2" ry="1" fill="#B5DF9F" opacity="0.8"/>
+              </g>
+
+              <!-- Dinding Cup Transparan & Kilau Kaca/Plastik -->
+              <path d="M84 108 L236 108 L216 216 C214 226 205 232 195 232 L125 232 C115 232 106 226 104 216 Z" fill="url(#heroCupBody)" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="2"/>
+              <!-- Bibir Cup -->
+              <ellipse cx="160" cy="108" rx="78" ry="21" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.88"/>
+              <ellipse cx="160" cy="108" rx="78" ry="21" fill="none" stroke="#CBB89E" stroke-width="1" opacity="0.6"/>
+
+              <!-- Kilau Cahaya di Sisi Kiri Cup -->
+              <path d="M96 122 L111 215" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.38"/>
+              <path d="M106 126 L118 210" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.28"/>
+
+              <!-- Label Kemasan Produk "TUAN HERRO" -->
+              <g>
+                <rect x="114" y="156" width="92" height="50" rx="12" fill="#FFFDF8" stroke="#DECBB1" stroke-width="1.5"/>
+                <rect x="119" y="161" width="82" height="40" rx="9" fill="none" stroke="#4E7D5E" stroke-width="1" stroke-dasharray="3 2"/>
+                <text x="160" y="178" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="800" fill="#2E2823">TUAN HERRO</text>
+                <text x="160" y="191" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.2" font-weight="700" fill="#4E7D5E">PUDING MODESCO</text>
+                <text x="160" y="191" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.2" font-weight="700" fill="#4E7D5E" opacity="0"></text>
+                <rect x="131" y="194" width="58" height="10" rx="5" fill="#E5F0E8"/>
+                <text x="160" y="201.5" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="6.8" font-weight="800" fill="#C96F3B">KACANG HIJAU</text>
+              </g>
+            </svg>
+
+            <p class="product-title">Puding Modisco Tuan Herro</p>
+            <p class="product-caption">
+              Kemasan cup siap santap — 1 varian rasa autentik Kacang Hijau yang lembut dan mengenyangkan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3 KEUNGGULAN
+         ====================================================================== -->
+    <section class="section features-section" id="keunggulan">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">3 Keunggulan Utama</span>
+          <h2 class="section-title">Kenapa Siswa &amp; Mahasiswa Suka Puding Tuan Herro?</h2>
+          <p class="section-subtitle">
+            Dirancang sederhana namun tepat guna untuk menemani jam istirahat sekolah, kuliah pagi, hingga lembur tugas.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22c4-4 6-8 6-12a6 6 0 1 0-12 0c0 4 2 8 6 12Z"/>
+                <circle cx="12" cy="10" r="2"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">1. Rasa Kacang Hijau Autentik</h3>
+            <p class="feature-desc">
+              Fokus pada 1 rasa unggulan: sari kacang hijau yang lembut, gurih alami, dan manisnya pas tanpa rasa enek.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">2. Energi Padat untuk Belajar</h3>
+            <p class="feature-desc">
+              Mengusung konsep Modisco yang mengenyangkan dan lembut di perut, membantu menjaga fokus saat ujian atau mengerjakan tugas.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="3"/>
+                <circle cx="12" cy="12" r="2"/>
+                <path d="M6 12h.01M18 12h.01"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">3. Harga Ramah Uang Saku</h3>
+            <p class="feature-desc">
+              Diproduksi langsung oleh UMKM Tuan Herro dengan satu harga jujur dan terjangkau untuk pelajar dan anak kos.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         1 HARGA & HITUNG MUNDUR PROMO 3 HARI
+         ====================================================================== -->
+    <section class="section" id="harga">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Penawaran Spesial</span>
+          <h2 class="section-title">Satu Harga Jelas, Tanpa Bingung Memilih</h2>
+          <p class="section-subtitle">
+            Cukup satu varian rasa terbaik dengan harga spesial promo 3 hari khusus untuk siswa dan mahasiswa.
+          </p>
+        </div>
+
+        <div class="pricing-wrapper">
+          <!-- Hitung Mundur Promo 3 Hari -->
+          <div class="promo-banner" aria-label="Hitung mundur promo 3 hari">
+            <div class="promo-info">
+              <h3>Promo Pelajar &amp; Mahasiswa 3 Hari</h3>
+              <p>Segera lakukan simulasi pemesanan sebelum waktu promo berakhir:</p>
+            </div>
+            <div class="countdown-grid" id="countdownTimer">
+              <div class="countdown-box">
+                <span class="countdown-num" id="cdDays">03</span>
+                <span class="countdown-label">Hari</span>
+              </div>
+              <div class="countdown-box">
+                <span class="countdown-num" id="cdHours">00</span>
+                <span class="countdown-label">Jam</span>
+              </div>
+              <div class="countdown-box">
+                <span class="countdown-num" id="cdMinutes">00</span>
+                <span class="countdown-label">Menit</span>
+              </div>
+              <div class="countdown-box">
+                <span class="countdown-num" id="cdSeconds">00</span>
+                <span class="countdown-label">Detik</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu 1 Harga -->
+          <div class="price-card">
+            <div class="price-product-visual">
+              <!-- Foto Ilustrasi Kemasan 1 Cup Puding Modisco Tuan Herro -->
+              <svg class="product-svg-price" viewBox="0 0 240 220" role="img" aria-label="Foto ilustrasi kemasan 1 cup Puding Modisco Tuan Herro rasa kacang hijau lengkap dengan tutup bening dan sendok">
+                <defs>
+                  <radialGradient id="priceBgGlow" cx="50%" cy="54%" r="48%">
+                    <stop offset="0%" stop-color="#FFE6C2" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#FFE6C2" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="pricePuddingGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8FC07F"/>
+                    <stop offset="55%" stop-color="#669757"/>
+                    <stop offset="100%" stop-color="#48733C"/>
+                  </linearGradient>
+                  <linearGradient id="priceModiscoCream" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="100%" stop-color="#EFE2CC"/>
+                  </linearGradient>
+                  <linearGradient id="priceCupBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+                    <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+                    <stop offset="85%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+                  </linearGradient>
+                  <linearGradient id="priceSpoonWood" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#E5B680"/>
+                    <stop offset="100%" stop-color="#A86E38"/>
+                  </linearGradient>
+                  <clipPath id="pricePuddingClip">
+                    <path d="M58 88 L182 88 L166 178 C164 186 157 192 148 192 L92 192 C83 192 76 186 74 178 Z"/>
+                  </clipPath>
+                </defs>
+
+                <circle cx="120" cy="116" r="96" fill="url(#priceBgGlow)"/>
+                <ellipse cx="120" cy="196" rx="70" ry="13" fill="#5C442E" opacity="0.18"/>
+
+                <!-- Sendok Mini Siap Santap -->
+                <g transform="rotate(22 172 95)">
+                  <rect x="167" y="42" width="10" height="72" rx="5" fill="url(#priceSpoonWood)"/>
+                  <ellipse cx="172" cy="42" rx="12" ry="17" fill="url(#priceSpoonWood)"/>
+                </g>
+
+                <!-- Isi Puding Dalam Cup -->
+                <g clip-path="url(#pricePuddingClip)">
+                  <rect x="54" y="100" width="132" height="96" fill="url(#pricePuddingGreen)"/>
+                  <path d="M54 86 L186 86 L186 112 C170 118 156 107 142 113 C126 119 112 108 96 114 C82 119 68 109 54 114 Z" fill="url(#priceModiscoCream)"/>
+                </g>
+
+                <!-- Tutup Dome / Bibir Cup -->
+                <ellipse cx="120" cy="88" rx="62" ry="16" fill="#FFFDF8" stroke="#DFCEB7" stroke-width="1.5"/>
+                <ellipse cx="120" cy="89" rx="48" ry="10" fill="#F9EFE0"/>
+                <!-- Biji Kacang Hijau Garnish -->
+                <ellipse cx="110" cy="87" rx="5.5" ry="3.8" transform="rotate(-12 110 87)" fill="#4D733B"/>
+                <ellipse cx="122" cy="91" rx="5.8" ry="4" transform="rotate(8 122 91)" fill="#5F884B"/>
+                <ellipse cx="133" cy="87" rx="5.2" ry="3.6" transform="rotate(18 133 87)" fill="#486B37"/>
+                <path d="M119 80 C114 68 127 62 134 70 C131 78 124 81 119 80 Z" fill="#599B4E"/>
+
+                <!-- Dinding Cup Transparan -->
+                <path d="M58 88 L182 88 L166 178 C164 186 157 192 148 192 L92 192 C83 192 76 186 74 178 Z" fill="url(#priceCupBody)" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="1.8"/>
+                <ellipse cx="120" cy="88" rx="64" ry="17" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.88"/>
+                <path d="M68 100 L80 176" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.36"/>
+
+                <!-- Label Kemasan -->
+                <rect x="82" y="128" width="76" height="42" rx="10" fill="#FFFDF8" stroke="#DECBB1" stroke-width="1.4"/>
+                <text x="120" y="145" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="800" fill="#2E2823">TUAN HERRO</text>
+                <rect x="94" y="152" width="52" height="10" rx="5" fill="#E5F0E8"/>
+                <text x="120" y="159.5" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="6.4" font-weight="800" fill="#4E7D5E">KACANG HIJAU</text>
+              </svg>
+              <span class="price-visual-label">Kemasan 1 Cup Siap Santap</span>
+            </div>
+
+            <div class="price-details">
+              <span class="price-tag">1 Varian Rasa • Kacang Hijau</span>
+              <h3 class="price-name">Puding Modisco Tuan Herro</h3>
+              <div class="price-amount">
+                <span class="price-value">Rp 8.000</span>
+                <span class="price-unit">/ cup</span>
+              </div>
+
+              <ul class="price-list">
+                <li>
+                  <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>1 rasa autentik: Kacang Hijau lembut</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Kemasan cup praktis siap santap dengan sendok</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Cocok untuk sarapan cepat atau teman begadang</span>
+                </li>
+              </ul>
+
+              <button type="button" class="btn btn-primary" style="width: 100%;" data-open-modal>
+                Pesan Sekarang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4 TESTIMONI CONTOH (DIBERI LABEL "CONTOH")
+         ====================================================================== -->
+    <section class="section testimonials-section" id="testimoni">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Ulasan Contoh</span>
+          <h2 class="section-title">Bagaimana Pendapat Pelajar &amp; Mahasiswa?</h2>
+          <p class="section-subtitle">
+            Berikut adalah gambaran respons konsumen sasaran terhadap camilan Puding Modisco Tuan Herro.
+          </p>
+          <div class="example-notice">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            Catatan: Seluruh testimoni di bawah ini berlabel "Contoh" (bukan testimoni asli).
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testi-card">
+            <div class="testi-top">
+              <span class="testi-badge">Contoh</span>
+              <span class="testi-role-tag">Pelajar SMA</span>
+            </div>
+            <p class="testi-quote">
+              "Pudingnya lembut banget dan rasa kacang hijaunya berasa alami. Pas banget dimakan pas jam istirahat sekolah sebelum masuk pelajaran siang."
+            </p>
+            <div class="testi-author">
+              <div class="testi-avatar-placeholder" aria-hidden="true">Foto</div>
+              <div>
+                <div class="testi-name">Siswa SMA (Contoh)</div>
+                <div class="testi-label">Ilustrasi ulasan contoh</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card">
+            <div class="testi-top">
+              <span class="testi-badge">Contoh</span>
+              <span class="testi-role-tag">Mahasiswa Kos</span>
+            </div>
+            <p class="testi-quote">
+              "Satu cup cukup bikin perut nyaman pas lagi ngerjain tugas malam di kosan. Manisnya pas dan harganya aman di kantong mahasiswa."
+            </p>
+            <div class="testi-author">
+              <div class="testi-avatar-placeholder" aria-hidden="true">Foto</div>
+              <div>
+                <div class="testi-name">Mahasiswa Teknik (Contoh)</div>
+                <div class="testi-label">Ilustrasi ulasan contoh</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card">
+            <div class="testi-top">
+              <span class="testi-badge">Contoh</span>
+              <span class="testi-role-tag">Pelajar SMP</span>
+            </div>
+            <p class="testi-quote">
+              "Teksturnya halus dan gampang dimakan. Karena cuma ada satu rasa kacang hijau, jadi nggak bingung milihnya dan selalu konsisten enaknya."
+            </p>
+            <div class="testi-author">
+              <div class="testi-avatar-placeholder" aria-hidden="true">Foto</div>
+              <div>
+                <div class="testi-name">Siswi SMP (Contoh)</div>
+                <div class="testi-label">Ilustrasi ulasan contoh</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card">
+            <div class="testi-top">
+              <span class="testi-badge">Contoh</span>
+              <span class="testi-role-tag">Mahasiswi</span>
+            </div>
+            <p class="testi-quote">
+              "Camilan UMKM praktis buat penyelamat waktu kuliah pagi. Tinggal buka cup dan langsung bisa dinikmati sambil baca catatan materi."
+            </p>
+            <div class="testi-author">
+              <div class="testi-avatar-placeholder" aria-hidden="true">Foto</div>
+              <div>
+                <div class="testi-name">Mahasiswi Semester Akhir (Contoh)</div>
+                <div class="testi-label">Ilustrasi ulasan contoh</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#beranda" class="brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 11h14l-1.5 8.5a2 2 0 0 1-2 1.5H8.5a2 2 0 0 1-2-1.5L5 11Z"/>
+                <path d="M7 11c0-2.8 2.2-5 5-5s5 2.2 5 5"/>
+                <path d="M12 3v3"/>
+              </svg>
+            </span>
+            <span>Puding Modisco Tuan Herro</span>
+          </a>
+          <p class="footer-desc">
+            Camilan UMKM 1 rasa kacang hijau yang lembut, hangat, dan bersahabat untuk siswa dan mahasiswa.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Menu Halaman</h3>
+          <ul class="footer-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#keunggulan">3 Keunggulan</a></li>
+            <li><a href="#harga">Harga &amp; Promo</a></li>
+            <li><a href="#testimoni">Testimoni Contoh</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Informasi Simulasi</h3>
+          <p class="footer-note">
+            Halaman ini berjalan sepenuhnya secara lokal sebagai simulasi. Tidak ada pengumpulan data pribadi maupun tautan eksternal.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Puding Modisco Tuan Herro. Hak Cipta Simulasi UMKM.</span>
+        <span>Varian Tunggal: Rasa Kacang Hijau</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL FORMULIR SIMULASI PEMESANAN
+       ======================================================================== -->
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalTitle">Formulir Simulasi Pesanan</h2>
+          <p class="modal-subtitle">Puding Modisco Tuan Herro — Rasa Kacang Hijau</p>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup formulir simulasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="simOrderForm" novalidate>
+        <div class="sim-alert">
+          Mode Simulasi: Data hanya diproses di layar Anda, tidak dikirim keluar. Mohon tidak memasukkan data pribadi asli.
+        </div>
+
+        <div class="form-group">
+          <label for="simName" class="form-label">Nama Panggilan / Inisial (Contoh)</label>
+          <input type="text" id="simName" class="form-control" placeholder="Contoh: Pelajar A" maxlength="40" required>
+          <p class="form-error" id="nameError">Mohon isi nama panggilan contoh terlebih dahulu.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="simStatus" class="form-label">Kategori Pembeli</label>
+          <select id="simStatus" class="form-control">
+            <option value="Siswa (Sekolah)">Siswa (Sekolah)</option>
+            <option value="Mahasiswa (Kampus / Kos)">Mahasiswa (Kampus / Kos)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="simVariant" class="form-label">Varian Rasa</label>
+          <input type="text" id="simVariant" class="form-control" value="Kacang Hijau (1 Rasa Spesial)" readonly>
+        </div>
+
+        <div class="form-group">
+          <label for="simQty" class="form-label">Jumlah Pesanan (Cup)</label>
+          <input type="number" id="simQty" class="form-control" value="1" min="1" max="50" required>
+          <p class="form-error" id="qtyError">Jumlah pesanan minimal 1 dan maksimal 50 cup.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="simNote" class="form-label">Catatan Simulasi (Opsional)</label>
+          <input type="text" id="simNote" class="form-control" placeholder="Contoh: Diambil saat istirahat siang" maxlength="80">
+        </div>
+
+        <div class="order-summary-bar">
+          <span class="order-summary-label">Total Simulasi (Rp 8.000/cup)</span>
+          <span class="order-summary-total" id="simTotalDisplay">Rp 8.000</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Simulasikan Pesanan
+        </button>
+      </form>
+
+      <div class="sim-result" id="simResult">
+        <div class="sim-result-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 6px;">Simulasi Pesanan Berhasil!</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">
+          Berikut ringkasan pesanan simulasi Anda (tidak ada transaksi nyata):
+        </p>
+
+        <div class="sim-result-box" id="simSummaryContent"></div>
+
+        <div class="sim-result-actions">
+          <button type="button" class="btn btn-secondary" id="resetSimBtn">Buat Simulasi Lagi</button>
+          <button type="button" class="btn btn-primary" id="doneModalBtn">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT INTERNAL (MODE GELAP, MENU HP, COUNTDOWN 3 HARI, MODAL SIMULASI)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. MODE GELAP (DARK MODE TOGGLE)
+         ---------------------------------------------------------------------- */
+      var rootEl = document.documentElement;
+      var themeToggle = document.getElementById('themeToggle');
+      var themeIcon = document.getElementById('themeIcon');
+      var themeLabel = document.getElementById('themeLabel');
+
+      var sunSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      var moonSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+      function applyTheme(theme) {
+        var isDark = theme === 'dark';
+        rootEl.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        themeToggle.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+        themeIcon.innerHTML = isDark ? sunSvg : moonSvg;
+        themeLabel.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+      }
+
+      var savedTheme = 'light';
+      try {
+        var stored = localStorage.getItem('tuan_herro_theme');
+        if (stored === 'dark' || stored === 'light') {
+          savedTheme = stored;
+        }
+      } catch (e) {
+        savedTheme = 'light';
+      }
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener('click', function () {
+        var current = rootEl.getAttribute('data-theme');
+        var next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try {
+          localStorage.setItem('tuan_herro_theme', next);
+        } catch (e) {}
+      });
+
+      /* ----------------------------------------------------------------------
+         2. MENU RESPONSIF DI HP
+         ---------------------------------------------------------------------- */
+      var menuToggle = document.getElementById('menuToggle');
+      var mainNav = document.getElementById('mainNav');
+      var navLinks = mainNav.querySelectorAll('.nav-link');
+
+      menuToggle.addEventListener('click', function () {
+        var isOpen = mainNav.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      for (var i = 0; i < navLinks.length; i++) {
+        navLinks[i].addEventListener('click', function () {
+          mainNav.classList.remove('is-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. HITUNG MUNDUR PROMO 3 HARI
+         ---------------------------------------------------------------------- */
+      var cdDays = document.getElementById('cdDays');
+      var cdHours = document.getElementById('cdHours');
+      var cdMinutes = document.getElementById('cdMinutes');
+      var cdSeconds = document.getElementById('cdSeconds');
+
+      var threeDaysMs = 3 * 24 * 60 * 60 * 1000;
+      var promoEndTime = Date.now() + threeDaysMs;
+
+      try {
+        var storedEnd = localStorage.getItem('tuan_herro_promo_end');
+        if (storedEnd) {
+          var parsedEnd = parseInt(storedEnd, 10);
+          if (!isNaN(parsedEnd) && parsedEnd > Date.now()) {
+            promoEndTime = parsedEnd;
+          } else {
+            localStorage.setItem('tuan_herro_promo_end', String(promoEndTime));
+          }
+        } else {
+          localStorage.setItem('tuan_herro_promo_end', String(promoEndTime));
+        }
+      } catch (e) {}
+
+      function padTwo(num) {
+        return num < 10 ? '0' + num : String(num);
+      }
+
+      function updateCountdown() {
+        var now = Date.now();
+        var diff = promoEndTime - now;
+
+        if (diff <= 0) {
+          promoEndTime = now + threeDaysMs;
+          diff = threeDaysMs;
+          try {
+            localStorage.setItem('tuan_herro_promo_end', String(promoEndTime));
+          } catch (e) {}
+        }
+
+        var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        cdDays.textContent = padTwo(days);
+        cdHours.textContent = padTwo(hours);
+        cdMinutes.textContent = padTwo(minutes);
+        cdSeconds.textContent = padTwo(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ----------------------------------------------------------------------
+         4. MODAL FORMULIR SIMULASI PEMESANAN
+         ---------------------------------------------------------------------- */
+      var UNIT_PRICE = 8000;
+      var orderModal = document.getElementById('orderModal');
+      var openModalButtons = document.querySelectorAll('[data-open-modal]');
+      var closeModalBtn = document.getElementById('closeModalBtn');
+      var doneModalBtn = document.getElementById('doneModalBtn');
+      var resetSimBtn = document.getElementById('resetSimBtn');
+
+      var simOrderForm = document.getElementById('simOrderForm');
+      var simResult = document.getElementById('simResult');
+      var simSummaryContent = document.getElementById('simSummaryContent');
+
+      var simName = document.getElementById('simName');
+      var simStatus = document.getElementById('simStatus');
+      var simQty = document.getElementById('simQty');
+      var simNote = document.getElementById('simNote');
+      var simTotalDisplay = document.getElementById('simTotalDisplay');
+
+      var nameError = document.getElementById('nameError');
+      var qtyError = document.getElementById('qtyError');
+
+      var lastFocusedElement = null;
+
+      function formatRupiah(amount) {
+        return 'Rp ' + amount.toLocaleString('id-ID');
+      }
+
+      function updateTotalDisplay() {
+        var qty = parseInt(simQty.value, 10);
+        if (isNaN(qty) || qty < 1) {
+          qty = 0;
+        } else if (qty > 50) {
+          qty = 50;
+        }
+        simTotalDisplay.textContent = formatRupiah(qty * UNIT_PRICE);
+      }
+
+      function resetSimulationView() {
+        simOrderForm.style.display = 'block';
+        simResult.classList.remove('is-visible');
+        nameError.style.display = 'none';
+        qtyError.style.display = 'none';
+      }
+
+      function openModal() {
+        lastFocusedElement = document.activeElement;
+        resetSimulationView();
+        updateTotalDisplay();
+        orderModal.classList.add('is-open');
+        orderModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        simName.focus();
+      }
+
+      function closeModal() {
+        orderModal.classList.remove('is-open');
+        orderModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      for (var j = 0; j < openModalButtons.length; j++) {
+        openModalButtons[j].addEventListener('click', openModal);
+      }
+
+      closeModalBtn.addEventListener('click', closeModal);
+      doneModalBtn.addEventListener('click', closeModal);
+
+      orderModal.addEventListener('click', function (event) {
+        if (event.target === orderModal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && orderModal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+
+      simQty.addEventListener('input', updateTotalDisplay);
+
+      simOrderForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var cleanName = simName.value.trim();
+        var qtyVal = parseInt(simQty.value, 10);
+        var isValid = true;
+
+        if (!cleanName) {
+          nameError.style.display = 'block';
+          isValid = false;
+        } else {
+          nameError.style.display = 'none';
+        }
+
+        if (isNaN(qtyVal) || qtyVal < 1 || qtyVal > 50) {
+          qtyError.style.display = 'block';
+          isValid = false;
+        } else {
+          qtyError.style.display = 'none';
+        }
+
+        if (!isValid) {
+          return;
+        }
+
+        var cleanNote = simNote.value.trim() || 'Tidak ada catatan';
+        var totalCost = qtyVal * UNIT_PRICE;
+
+        simSummaryContent.innerHTML = '';
+
+        var rows = [
+          { label: 'Nama Contoh', value: cleanName },
+          { label: 'Kategori', value: simStatus.value },
+          { label: 'Produk', value: 'Puding Modisco Tuan Herro (Kacang Hijau)' },
+          { label: 'Jumlah', value: qtyVal + ' cup' },
+          { label: 'Total Harga', value: formatRupiah(totalCost) },
+          { label: 'Catatan', value: cleanNote }
+        ];
+
+        for (var k = 0; k < rows.length; k++) {
+          var rowEl = document.createElement('div');
+          var strongEl = document.createElement('strong');
+          strongEl.textContent = rows[k].label + ': ';
+          var spanEl = document.createElement('span');
+          spanEl.textContent = rows[k].value;
+          rowEl.appendChild(strongEl);
+          rowEl.appendChild(spanEl);
+          simSummaryContent.appendChild(rowEl);
+        }
+
+        simOrderForm.style.display = 'none';
+        simResult.classList.add('is-visible');
+      });
+
+      resetSimBtn.addEventListener('click', function () {
+        simOrderForm.reset();
+        simQty.value = '1';
+        updateTotalDisplay();
+        resetSimulationView();
+        simName.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
